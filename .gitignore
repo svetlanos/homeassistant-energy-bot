@@ -1,0 +1,11 @@
+.env
+state.json
+state.json.tmp
+logs/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Робочий план, не публікується
+telegram-bot-svitlo-plan.md
