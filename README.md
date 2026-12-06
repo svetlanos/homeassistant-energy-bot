@@ -27,6 +27,8 @@ notifier.py     черга повідомлень у Telegram
 handlers.py     /start, /help, /status, фільтр chat_id
 store.py        state.json
 timefmt.py      формат часу і тривалості
+Dockerfile      образ бота
+docker-compose.yml  запуск контейнера з томом для state.json
 deploy/         шаблон launchd і скрипти встановлення
 tests/          тести логіки
 ```
@@ -50,6 +52,10 @@ python3 -m venv .venv
 ```
 
 Якщо `LOG_FILE` порожній, лог виводиться в термінал.
+
+## Розгортання в Docker
+
+Щоб запустити бота в контейнері Docker Desktop на Mac з UTM, виконайте кроки з [DEPLOY_DOCKER.md](DEPLOY_DOCKER.md).
 
 ## Розгортання на Mac mini
 

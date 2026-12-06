@@ -1,0 +1,22 @@
+services:
+  bot:
+    build: .
+    image: ha-power-bot:latest
+    container_name: ha-power-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Ці значення важливіші за .env: стан лежить у томі, лог іде в docker logs
+      STATE_FILE: /data/state.json
+      LOG_FILE: ""
+      TZ: ${TZ:-Europe/Kyiv}
+    volumes:
+      - bot-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "5"
+
+volumes:
+  bot-data:
